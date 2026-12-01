@@ -39,3 +39,4 @@ Suba o projeto (com a pasta `.github`) para um repositório **privado** no GitHu
 - Chorus respeita o valor configurado já na criação do sintetizador.
 - O parser MIDI preserva mensagens divididas entre pacotes e running status, inclusive bytes de tempo real intercalados.
 - Dependências de build atualizadas; FluidSynth 2.6.3 permanece como a versão nativa incluída no app.
+- Build atualizado para Android SDK 37 e AGP 9.2.1. O `targetSdk` permanece em 35 e o `minSdk` em 26, mantendo instalação no Android 14 (API 34) sem adotar automaticamente mudanças de execução do Android 17.
