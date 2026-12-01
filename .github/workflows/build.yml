@@ -20,16 +20,16 @@ jobs:
       - uses: android-actions/setup-android@v4
 
       - name: Instalar plataforma, NDK e CMake
-        run: sdkmanager "platforms;android-35" "build-tools;34.0.0" "ndk;27.0.12077973" "cmake;3.22.1"
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.0.12077973" "cmake;3.22.1"
 
       - uses: gradle/actions/setup-gradle@v5
         with:
-          gradle-version: "8.9"
+          gradle-version: "8.13"
 
       - name: Compilar APK assinado
-        run: gradle :app:assembleDebug --no-daemon --stacktrace
+        run: gradle :app:assembleRelease --no-daemon --max-workers=2 --stacktrace
 
       - uses: actions/upload-artifact@v6
         with:
           name: INSTALADOR
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/release/*.apk
